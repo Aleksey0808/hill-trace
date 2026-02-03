@@ -1,0 +1,36 @@
+const ICONS = {
+  Briefcase: require('../../assets/home/icons/briefcase.png'),
+  Coffee: require('../../assets/home/icons/coffee.png'), 
+  Users: require('../../assets/home/icons/users.png'),
+  Footprints: require('../../assets/home/icons/footprints.png'),
+  UtensilsCrossed: require('../../assets/home/icons/food.png'),
+  BookOpen: require('../../assets/home/icons/book.png'),
+  Moon: require('../../assets/home/icons/moon.png'),
+  Dumbbell: require('../../assets/home/icons/dumbbell.png'),
+  Heart: require('../../assets/home/icons/heart.png'),
+  Music: require('../../assets/home/icons/music.png'),
+  Gamepad2: require('../../assets/home/icons/gamepad.png'),
+  Bike: require('../../assets/home/icons/bike.png'),
+  ShoppingBag: require('../../assets/home/icons/shopping.png'),
+  Smartphone: require('../../assets/home/icons/smartphone.png'),
+  Tv: require('../../assets/home/icons/tv.png'),
+  Plane: require('../../assets/home/icons/plane.png'),
+  Car: require('../../assets/home/icons/car.png'),
+  Home: require('../../assets/home/icons/home.png'),
+  Sparkles: require('../../assets/home/icons/sparkles.png'),
+  Zap: require('../../assets/home/icons/zap.png'),
+  Target: require('../../assets/home/icons/target.png'),
+  PenTool: require('../../assets/home/icons/pen.png'),
+  Palette: require('../../assets/home/icons/palette.png'),
+  Camera: require('../../assets/home/icons/camera.png'),
+
+  back: require('../../assets/home/icons/back.png'),
+  chevronRight: require('../../assets/home/icons/chevronRight.png'),
+
+  edit: require('../../assets/home/icons/edit.png'),
+  shield: require('../../assets/home/icons/shield.png'),
+  trash: require('../../assets/home/icons/trash.png'),
+  disable: require('../../assets/home/icons/disable.png'),
+};
+
+export default ICONS;

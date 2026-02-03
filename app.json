@@ -1,0 +1,148 @@
+{
+  "expo": {
+    "name": "Hill Trace",
+    "slug": "hilltrace",
+    "scheme": "hilltrace",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/logoAndroid.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/logoAndroid.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "googleServicesFile": "./app/GoogleService-Info.plist",
+      "infoPlist": {
+        "LSApplicationQueriesSchemes": [
+          "about"
+        ],
+        "UIBackgroundModes": [
+          "remote-notification"
+        ],
+        "NSUserTrackingUsageDescription": "This app does not collect or share personal data. Tracking permissions may be requested by third-party libraries such as Firebase and AppsfFyer for attribution or analytics purposes.",
+        "NSUserNotificationsUsageDescription": "We'll send you a daily reminder to do a good deed. Enable notifications so you don't miss it ✨",
+        "NSPhotoLibraryUsageDescription": "This app requires access to your photo library to upload and display images.",
+        "NSPhotoLibraryAddUsageDescription": "This app requires permission to save images to your photo library.",
+        "NSCameraUsageDescription": "This app requires access to the camera to be used inside WebView.",
+        "NSMicrophoneUsageDescription": "This app requires access to the microphone for audio/video usage inside WebView.",
+        "SKAdNetworkItems": [
+          {
+            "SKAdNetworkIdentifier": "n38lu8286q.skadnetwork"
+          },
+          {
+            "SKAdNetworkIdentifier": "cstr6suwn9.skadnetwork"
+          },
+          {
+            "SKAdNetworkIdentifier": "eqhxz8m8av.skadnetwork"
+          }
+        ]
+      },
+      "bundleIdentifier": "com.hhillttraceee",
+      "associatedDomains": [
+        "hilltrace.onelink.me"
+      ]
+    },
+    "android": {
+      "workflow": "managed",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/logoAndroid.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.hhillttraceee",
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "com.google.android.gms.permission.AD_ID",
+        "android.permission.CAMERA",
+        "android.permission.INTERNET",
+        "android.permission.RECORD_AUDIO",
+        "ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "googleServicesFile": "./app/google-services.json"
+    },
+    "web": {
+      "favicon": "./assets/logoAndroid.png"
+    },
+    "plugins": [
+      "@react-native-firebase/app",
+      [
+        "onesignal-expo-plugin",
+        {
+          "mode": "production"
+        }
+      ],
+      [
+        "expo-tracking-transparency",
+        {
+          "userTrackingPermission": "This identifier will be used to deliver personalized ads to you."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static",
+            "forceStaticLinking": [
+              "RNFBApp"
+            ],
+            "deploymentTarget": "15.1",
+            "stripDebugSymbols": true,
+            "enableBitcode": false
+          },
+          "android": {
+            "extraMavenRepos": [
+              "../../node_modules/@notifee/react-native/android/libs"
+            ],
+            "enableProguardInReleaseBuilds": true,
+            "extraGradlePlugins": {
+              "com.google.gms.google-services": "4.4.2"
+            },
+            "extraAppGradlePlugins": [
+              "com.google.gms.google-services"
+            ],
+            "extraDependencies": [
+              "implementation platform('com.google.firebase:firebase-bom:33.3.0')",
+              "implementation 'com.google.firebase:firebase-analytics'"
+            ],
+            "enableMinifyInReleaseBuilds": true
+          }
+        }
+      ],
+      "react-native-appsflyer"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "21c64f82-930f-4e06-ae94-9f254a02f094",
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "OneSignalNotificationServiceExtension",
+                  "bundleIdentifier": "com.hhillttraceee.OneSignalNotificationServiceExtension",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.hhillttraceee.onesignal"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "runtimeVersion": "1.0.0",
+    "updates": {
+      "requestHeaders": {
+        "expo-channel-name": "hilltrace"
+      },
+      "url": "https://u.expo.dev/21c64f82-930f-4e06-ae94-9f254a02f094"
+    }
+  }
+}

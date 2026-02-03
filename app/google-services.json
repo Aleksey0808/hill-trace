@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "840086340134",
+    "project_id": "hill-trace",
+    "storage_bucket": "hill-trace.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:840086340134:android:a3a2d8f1eee246edbd1ce7",
+        "android_client_info": {
+          "package_name": "com.hhillttraceee"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4Im8CYPTHpUJLLUMyj1wWyhhDpZTaH50"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
