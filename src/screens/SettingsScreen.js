@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   ScrollView,
   Image,
+  Linking
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ICONS from '../utils/ICONS';
@@ -24,7 +25,7 @@ const SettingsScreen = ({ navigation }) => {
         {
           icon: ICONS.shield,
           label: 'Privacy Policy',
-          onPress: () => navigation.navigate('Privacy'),
+          onPress: () => Linking.openURL('https://games-app.click/hilltrace-policy'),
         },
       ],
     },
