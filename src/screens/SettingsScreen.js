@@ -25,7 +25,7 @@ const SettingsScreen = ({ navigation }) => {
         {
           icon: ICONS.shield,
           label: 'Privacy Policy',
-          onPress: () => Linking.openURL('https://games-app.click/hilltrace-policy'),
+          onPress: () => Linking.openURL('https://games-quantum.click/hilltracker-policy'),
         },
       ],
     },
