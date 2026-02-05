@@ -1,15 +1,15 @@
 {
   "expo": {
-    "name": "Tower Trace",
-    "slug": "towertrace",
-    "scheme": "towertrace",
+    "name": "Rush Line",
+    "slug": "rushline",
+    "scheme": "rushline",
     "version": "1.0.0",
     "orientation": "default",
-    "icon": "./assets/logoTwoDouble.png",
+    "icon": "./assets/logoRush.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/logoTwoDouble.png",
+      "image": "./assets/logoRush.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -33,10 +33,10 @@
         "NSMicrophoneUsageDescription": "This app requires access to the microphone for audio/video usage inside WebView.",
         "SKAdNetworkItems": [
           {
-            "SKAdNetworkIdentifier": "cstr6suwn9.skadnetwork"
+            "SKAdNetworkIdentifier": "v9wttpbfk9.skadnetwork"
           },
           {
-            "SKAdNetworkIdentifier": "eqhxz8m8av.skadnetwork"
+            "SKAdNetworkIdentifier": "n38lu8286q.skadnetwork"
           },
           {
             "SKAdNetworkIdentifier": "cstr6suwn9.skadnetwork"
@@ -46,18 +46,18 @@
           }
         ]
       },
-      "bundleIdentifier": "com.tooowerrtracce",
+      "bundleIdentifier": "com.ruushhlinne",
       "associatedDomains": [
-        "towertrace.onelink.me"
+        "rushline.onelink.me"
       ]
     },
     "android": {
       "workflow": "managed",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/logoTwoDouble.png",
+        "foregroundImage": "./assets/logoRush.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.tooowerrtracce",
+      "package": "com.ruushhlinne",
       "permissions": [
         "android.permission.POST_NOTIFICATIONS",
         "com.google.android.gms.permission.AD_ID",
@@ -71,7 +71,7 @@
       "googleServicesFile": "./app/google-services.json"
     },
     "web": {
-      "favicon": "./assets/logoTwoDouble.png"
+      "favicon": "./assets/logoRush.png"
     },
     "plugins": [
       "@react-native-firebase/app",
@@ -122,17 +122,17 @@
     ],
     "extra": {
       "eas": {
-        "projectId": "e487a5ee-e535-49ec-a685-d41921ca3026",
+        "projectId": "b90ac8d1-fc33-4247-b483-d9df97066d4a",
         "build": {
           "experimental": {
             "ios": {
               "appExtensions": [
                 {
                   "targetName": "OneSignalNotificationServiceExtension",
-                  "bundleIdentifier": "com.tooowerrtracce.OneSignalNotificationServiceExtension",
+                  "bundleIdentifier": "com.ruushhlinne.OneSignalNotificationServiceExtension",
                   "entitlements": {
                     "com.apple.security.application-groups": [
-                      "group.com.tooowerrtracce.onesignal"
+                      "group.com.ruushhlinne.onesignal"
                     ]
                   }
                 }
@@ -145,9 +145,9 @@
     "runtimeVersion": "1.0.0",
     "updates": {
       "requestHeaders": {
-        "expo-channel-name": "towertrace"
+        "expo-channel-name": "rushline"
       },
-      "url": "https://u.expo.dev/e487a5ee-e535-49ec-a685-d41921ca3026"
+      "url": "https://u.expo.dev/b90ac8d1-fc33-4247-b483-d9df97066d4a"
     }
   }
 }

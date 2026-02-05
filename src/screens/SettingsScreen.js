@@ -26,7 +26,7 @@ const SettingsScreen = ({ navigation }) => {
         {
           icon: ICONS.shield,
           label: 'Privacy Policy',
-          onPress: () => Linking.openURL('https://game-game.click/towertrace-policy'),
+          onPress: () => Linking.openURL('https://games-utilities.icu/rushline-policy'),
         },
       ],
     },

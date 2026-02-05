@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "144446408110",
-    "project_id": "tower-trace",
-    "storage_bucket": "tower-trace.firebasestorage.app"
+    "project_number": "433685473482",
+    "project_id": "rush-line",
+    "storage_bucket": "rush-line.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:144446408110:android:6afb195cad6ea64b66343f",
+        "mobilesdk_app_id": "1:433685473482:android:f004df1766c5dde6646c33",
         "android_client_info": {
-          "package_name": "com.tooowerrtracce"
+          "package_name": "com.ruushhlinne"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBDc3SbBmJJRTbueAvRe5pospyDEtvbsZE"
+          "current_key": "AIzaSyBu10PhotZVoFlqEGtT7Fx_VQCze3_mIW4"
         }
       ],
       "services": {

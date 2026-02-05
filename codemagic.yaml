@@ -5,11 +5,11 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       android_signing:
-        - towertrace_key
+        - rushline_key
       groups:
         - google_play
       vars:
-        PACKAGE_NAME: "com.tooowerrtracce"
+        PACKAGE_NAME: "com.ruushhlinne"
     scripts:
       - name: Install npm dependencies
         script: |
