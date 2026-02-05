@@ -1,47 +1,106 @@
+
 workflows:
-  react-native-android:
-    name: React Native Android
+  react-native-ios:
+    name: React Native iOS
     max_build_duration: 120
     instance_type: mac_mini_m2
-    environment:
-      android_signing:
-        - rushline_key
-      groups:
-        - google_play
+    integrations: 
+      app_store_connect: RushLine       
+    environment: 
+      ios_signing:         
+        distribution_type: app_store
+        bundle_identifier: com.linerush
       vars:
-        PACKAGE_NAME: "com.ruushhlinne"
+        APP_STORE_APPLE_ID: "weiren@coders-private.icu"
+        APP_STORE_CONNECT_API_PRIVATE_KEY: "MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQg5PKhf/V2274MqNDoyOsSvY9pEZolNytXzDlCl0ShwfigCgYIKoZIzj0DAQehRANCAARGpqXVlvmzV4ix6hJxfFHWVIfiVKH+DW1qTkKnxLnCDveRXu1pRoAkaZbrQiNYJqYbMSt2L+N8SFP3cyxCis7b"
+        APP_STORE_CONNECT_API_KEY_ID: "ZSUZW5X95U" 
+        BUNDLE_ID: "com.linerush"
+        XCODE_WORKSPACE: "RushLine.xcworkspace"
+        XCODE_SCHEME: "RushLine"
+      xcode: latest
+      cocoapods: default
     scripts:
       - name: Install npm dependencies
         script: |
           npm install
-
-      - name: Run Expo Prebuild
+      # - name: Run Expo Prebuild
+      #   script: |
+      #     npx expo prebuild --platform ios
+      - name: Install CLI for React Native bundle
         script: |
-          npx expo prebuild --platform android --non-interactive
-
-      - name: Set Android SDK location
+          npm install --save-dev @react-native-community/cli
+      - name: Install CocoaPods dependencies
         script: |
-          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/android/local.properties"
-
-      - name: Set up app/build.gradle
+          cd ios && pod install
+      - name: Generate main.jsbundle
         script: |
-          mv ./support-files/build.gradle android/app/build.gradle
-
-      - name: Build Android release
+          mkdir -p ios
+          npx react-native bundle \
+            --entry-file index.js \
+            --platform ios \
+            --dev false \
+            --bundle-output ios/main.jsbundle \
+            --assets-dest ios
+      - name: Obfuscate main.jsbundle
         script: |
-          LATEST_GOOGLE_PLAY_BUILD_NUMBER=$(google-play get-latest-build-number --package-name "$PACKAGE_NAME")
-          if [ -z $LATEST_GOOGLE_PLAY_BUILD_NUMBER ]; then
-              UPDATED_BUILD_NUMBER=$BUILD_NUMBER
+          if [ -f ios/main.jsbundle ]; then
+            npx javascript-obfuscator ios/main.jsbundle --output ios/main.jsbundle \
+              --compact true \
+              --control-flow-flattening true \
+              --dead-code-injection true \
+              --string-array true \
+              --rotate-string-array true \
+              --string-array-encoding rc4 \
+              --string-array-threshold 0.75
+            echo "✅ Obfuscation complete!"
           else
-              UPDATED_BUILD_NUMBER=$(($LATEST_GOOGLE_PLAY_BUILD_NUMBER + 1))
+            echo "❌ main.jsbundle not found!"
+            exit 1
           fi
-          cd android
-          ./gradlew assembleRelease \
-            -PversionCode=$UPDATED_BUILD_NUMBER \
-            -PversionName=1.0.$UPDATED_BUILD_NUMBER
-          ./gradlew bundleRelease \
-            -PversionCode=$UPDATED_BUILD_NUMBER \
-            -PversionName=1.0.$UPDATED_BUILD_NUMBER
+      - name: Copy entitlements files
+        script: |
+          echo "Copying entitlements files..."
+          cp RushLine.entitlements ios/RushLine/RushLine.entitlements
+          cp OneSignalNotificationServiceExtension.entitlements ios/OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements
+          echo "Copied entitlements files:"
+          ls -l ios/RushLine/RushLine.entitlements
+          ls -l ios/OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements
+      - name: Set Info.plist values
+        script: |
+          PLIST=$CM_BUILD_DIR/$XCODE_SCHEME/Info.plist
+          PLIST_BUDDY=/usr/libexec/PlistBuddy
+          $PLIST_BUDDY -c "Add :ITSAppUsesNonExemptEncryption bool false" $PLIST
+      - name: Set up provisioning profiles settings on Xcode project
+        script: xcode-project use-profiles
+      - name: Increment build number
+        script: |
+          cd $CM_BUILD_DIR/ios
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID")
+          agvtool new-version -all 1
+      - name: Build ipa for distribution
+        script: |
+          xcode-project build-ipa \
+            --workspace "$CM_BUILD_DIR/ios/$XCODE_WORKSPACE" \
+            --scheme "$XCODE_SCHEME"
+          2>&1 | tee /tmp/xcodebuild_logs/build.log \
+          || (echo "Build failed, see /tmp/xcodebuild_logs/build.log for details"; exit 1)
     artifacts:
-      - android/app/build/outputs/**/*.aab
-      - android/app/build/outputs/**/*.apk
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.app
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
+    publishing:
+      email:
+        recipients:
+          - annadragomir578@gmail.com
+        notify:
+          success: true
+          failure: false
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        beta_groups: 
+          - group name 1
+        submit_to_app_store: false
+
+    

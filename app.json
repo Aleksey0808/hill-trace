@@ -1,15 +1,15 @@
 {
   "expo": {
-    "name": "Rush Line",
+    "name": "Rush Line", 
     "slug": "rushline",
     "scheme": "rushline",
     "version": "1.0.0",
     "orientation": "default",
-    "icon": "./assets/logoRush.png",
+    "icon": "./assets/logoIos.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/logoRush.png",
+      "image": "./assets/logoIos.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -46,7 +46,7 @@
           }
         ]
       },
-      "bundleIdentifier": "com.ruushhlinne",
+      "bundleIdentifier": "com.linerush",
       "associatedDomains": [
         "rushline.onelink.me"
       ]
@@ -54,10 +54,10 @@
     "android": {
       "workflow": "managed",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/logoRush.png",
+        "foregroundImage": "./assets/logoIos.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.ruushhlinne",
+      "package": "com.linerush",
       "permissions": [
         "android.permission.POST_NOTIFICATIONS",
         "com.google.android.gms.permission.AD_ID",
@@ -71,7 +71,7 @@
       "googleServicesFile": "./app/google-services.json"
     },
     "web": {
-      "favicon": "./assets/logoRush.png"
+      "favicon": "./assets/logoIos.png"
     },
     "plugins": [
       "@react-native-firebase/app",
@@ -129,10 +129,10 @@
               "appExtensions": [
                 {
                   "targetName": "OneSignalNotificationServiceExtension",
-                  "bundleIdentifier": "com.ruushhlinne.OneSignalNotificationServiceExtension",
+                  "bundleIdentifier": "com.linerush.OneSignalNotificationServiceExtension",
                   "entitlements": {
                     "com.apple.security.application-groups": [
-                      "group.com.ruushhlinne.onesignal"
+                      "group.com.linerush.onesignal"
                     ]
                   }
                 }
