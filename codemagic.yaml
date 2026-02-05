@@ -9,7 +9,7 @@ workflows:
       groups:
         - google_play
       vars:
-        PACKAGE_NAME: "com.hhillttrackerrr"
+        PACKAGE_NAME: "com.hillttrrrace"
     scripts:
       - name: Install npm dependencies
         script: |

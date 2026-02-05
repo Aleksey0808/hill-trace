@@ -10,6 +10,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../context/AppContext';
 import ICONS from '../utils/ICONS';
+import colors from '../utils/colors';
 
 const HomeScreen = ({ navigation }) => {
   const {
@@ -193,7 +194,7 @@ const formatShort = (seconds) => {
               </View>
 
               <View style={styles.timerCenter}>
-                <Text style={[styles.timerBig, { color: '#FFFFFF' }]}>
+                <Text style={[styles.timerBig, { color: colors.text }]}>
                   {formatTime(isTracking ? liveDuration : 0)}
                 </Text>
 
@@ -311,7 +312,7 @@ export default HomeScreen;
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: '#0A0A0A',
+    backgroundColor: colors.bg,
   },
 
   header: {
@@ -324,28 +325,28 @@ const styles = StyleSheet.create({
   },
   todayLabel: {
     fontSize: 12,
-    color: '#FFFFFF8C',
+    color: colors.textMuted,
     fontWeight: '600',
   },
   todayTitle: {
     marginTop: 4,
     fontSize: 20,
-    color: '#FFFFFF',
+    color: colors.text,
     fontWeight: '800',
   },
   settingsBtn: {
     width: 42,
     height: 42,
     borderRadius: 999,
-    backgroundColor: '#141414',
+    backgroundColor: colors.bgIcon,
     borderWidth: 1,
-    borderColor: '#FFFFFF14',
+    borderColor: colors.borderSoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
   settingsIcon: {
     fontSize: 18,
-    color: '#FFFFFFBF',
+    color: colors.textMuted,
   },
 
   scrollContent: {
@@ -358,15 +359,15 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 13,
-    color: '#FFFFFF8C',
+    color: colors.textMuted,
     fontWeight: '700',
     marginBottom: 10,
   },
 
   timelineCard: {
-    backgroundColor: '#121212',
+    backgroundColor: colors.bgIcon,
     borderWidth: 1,
-    borderColor: '#FFFFFF14',
+    borderColor: colors.borderSoft,
     borderRadius: 18,
     padding: 14,
   },
@@ -375,7 +376,7 @@ const styles = StyleSheet.create({
     height: 18,
     borderRadius: 999,
     overflow: 'hidden',
-    backgroundColor: '#1A1A1A',
+    backgroundColor: colors.bgIcon,
   },
   timelineSegment: {
     height: '100%',
@@ -387,7 +388,7 @@ const styles = StyleSheet.create({
   },
   timelineLabelText: {
     fontSize: 11,
-    color: '#FFFFFF66',
+    color: colors.textMuted,
     fontWeight: '600',
   },
 
@@ -398,14 +399,14 @@ const styles = StyleSheet.create({
     top: 12,
     height: 140,
     borderRadius: 30,
-    backgroundColor: '#8B5CF633',
+    backgroundColor: colors.accentBorder,
     blurRadius: 20,
   },
 
   timerCard: {
-    backgroundColor: '#121212',
+    backgroundColor: colors.bgIcon,
     borderWidth: 1,
-    borderColor: '#FFFFFF14',
+    borderColor: colors.borderSoft,
     borderRadius: 24,
     padding: 16,
     overflow: 'hidden',
@@ -419,25 +420,25 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 14,
-    backgroundColor: '#1A1A1A',
+    backgroundColor: colors.bgIcon,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#FFFFFF14',
+    borderColor: colors.borderSoft,
   },
   modeIconText: {
     fontSize: 18,
-    color: '#FFFFFF',
+    color: colors.text,
   },
   nowLabel: {
     fontSize: 12,
-    color: '#FFFFFF8C',
+    color: colors.textMuted,
     fontWeight: '600',
   },
   modeLabel: {
     marginTop: 2,
     fontSize: 18,
-    color: '#FFFFFF',
+    color: colors.text,
     fontWeight: '800',
   },
   liveRow: {
@@ -452,7 +453,7 @@ const styles = StyleSheet.create({
   },
   liveText: {
     fontSize: 11,
-    color: '#FFFFFF8C',
+    color: colors.textMuted,
     fontWeight: '600',
   },
 
@@ -464,11 +465,12 @@ const styles = StyleSheet.create({
     fontSize: 44,
     fontWeight: '900',
     letterSpacing: 1,
+    color: colors.text,
   },
   startedText: {
     marginTop: 8,
     fontSize: 12,
-    color: '#FFFFFF8C',
+    color: colors.textMuted,
     fontWeight: '600',
   },
 
@@ -480,12 +482,12 @@ const styles = StyleSheet.create({
     width: '100%',
     paddingVertical: 12,
     borderRadius: 16,
-    backgroundColor: '#8B5CF6',
+    backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
   startBtnText: {
-    color: '#FFFFFF',
+    color: colors.text,
     fontWeight: '900',
     fontSize: 14,
   },
@@ -493,12 +495,12 @@ const styles = StyleSheet.create({
     width: '100%',
     paddingVertical: 12,
     borderRadius: 16,
-    backgroundColor: '#EF4444',
+    backgroundColor: colors.danger,
     alignItems: 'center',
     justifyContent: 'center',
   },
   stopBtnText: {
-    color: '#FFFFFF',
+    color: colors.text,
     fontWeight: '900',
     fontSize: 14,
   },
@@ -509,21 +511,21 @@ const styles = StyleSheet.create({
   },
   statCard: {
     flex: 1,
-    backgroundColor: '#121212',
+    backgroundColor: colors.bgIcon,
     borderWidth: 1,
-    borderColor: '#FFFFFF14',
+    borderColor: colors.borderSoft,
     borderRadius: 18,
     padding: 14,
   },
   statLabel: {
     fontSize: 11,
-    color: '#FFFFFF8C',
+    color: colors.textMuted,
     fontWeight: '600',
   },
   statTitle: {
     marginTop: 6,
     fontSize: 16,
-    color: '#FFFFFF',
+    color: colors.text,
     fontWeight: '800',
   },
   statValueBlue: {
@@ -550,14 +552,14 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#FFFFFF14',
-    backgroundColor: '#121212',
+    borderColor: colors.borderSoft,
+    backgroundColor: colors.bgIcon,
     alignItems: 'center',
     gap: 10,
   },
   modeBtnActive: {
-    borderColor: '#8B5CF6',
-    backgroundColor: '#8B5CF614',
+    borderColor: colors.accentBorder,
+    backgroundColor: colors.accentSoft,
   },
   modeBtnIdle: {},
 
@@ -569,36 +571,36 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   modeIconSmallText: {
-    color: '#FFFFFF',
+    color: colors.text,
     fontSize: 16,
     fontWeight: '900',
   },
   modeBtnText: {
-    color: '#FFFFFF',
+    color: colors.text,
     fontWeight: '800',
     fontSize: 13,
   },
 
   addModeBtn: {
     borderStyle: 'dashed',
-    borderColor: '#FFFFFF33',
+    borderColor: colors.border,
   },
   addModeIcon: {
     width: 44,
     height: 44,
     borderRadius: 14,
-    backgroundColor: '#8B5CF6',
+    backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
   addModeIconText: {
-    color: '#FFFFFF',
+    color: colors.text,
     fontWeight: '900',
     fontSize: 20,
     marginTop: -2,
   },
   addModeText: {
-    color: '#FFFFFF8C',
+    color: colors.textMuted,
     fontWeight: '800',
     fontSize: 13,
   },
@@ -608,12 +610,12 @@ const styles = StyleSheet.create({
     width: '100%',
     paddingVertical: 14,
     borderRadius: 18,
-    backgroundColor: '#8B5CF6',
+    backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
   summaryBtnText: {
-    color: '#FFFFFF',
+    color: colors.text,
     fontWeight: '900',
     fontSize: 14,
   },

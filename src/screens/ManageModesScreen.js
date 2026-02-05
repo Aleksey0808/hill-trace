@@ -11,6 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../context/AppContext';
 import ICONS from '../utils/ICONS';
+import colors from '../utils/colors';
 
 const ManageModesScreen = ({ navigation }) => {
   const {
@@ -70,7 +71,7 @@ const ManageModesScreen = ({ navigation }) => {
           {sortedModes.map((mode) => {
             const isDisabled = !!mode.isDisabled;
             const isDefault = !!mode.isDefault;
-            // console.log('mode', mode.isDisabled)
+            // console.log('mode', mode.color)
             return (
               <View key={mode.id} style={[styles.card, isDisabled ? styles.cardDisabled : null]}>
                 <View style={styles.row}>
@@ -82,8 +83,7 @@ const ManageModesScreen = ({ navigation }) => {
                   </TouchableOpacity>
 
                   {/* Icon bubble (локальные иконки для mode тоже можно сделать через мапу) */}
-                  <View style={styles.modeIconWrap}>
-                    {/* Если захочешь — подставим картинку по iconName */}
+                  <View style={[styles.modeIconWrap, {backgroundColor: mode.color}]}>
                     {/* <Text style={styles.modeIconFallback}>★</Text> */}
                     {/* <Image source={mode.icon} /> */}
                     <Image source={mode.isDefault ? ICONS[mode.iconName] : mode.icon} />
@@ -166,30 +166,15 @@ const ManageModesScreen = ({ navigation }) => {
 
 export default ManageModesScreen;
 
-/* ================= STYLES ================= */
-
-const C = {
-  bg: '#0A0A0A',
-  header: '#0B0738',
-  surface: '#0E0B3F',
-  border: '#A78BFA59',
-  borderSoft: '#FFFFFF14',
-  text: '#FFFFFF',
-  textMuted: '#FFFFFF8C',
-  accent: '#E24AE6',
-  accentSoft: '#E24AE624',
-  accentBorder: '#E24AE659',
-  danger: '#FF3B30',
-  dangerSoft: '#FF3B3024',
-};
+/* ================= STYLES ================= */ 
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: C.bg },
+  safe: { flex: 1, backgroundColor: colors.bg },
 
   header: {
-    backgroundColor: C.header,
+    backgroundColor: colors.header,
     borderBottomWidth: 1,
-    borderBottomColor: C.borderSoft,
+    borderBottomColor: colors.borderSoft,
     paddingHorizontal: 16,
     paddingVertical: 10,
     flexDirection: 'row',
@@ -199,9 +184,9 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 12,
-    backgroundColor: C.accentSoft,
+    backgroundColor: colors.accentSoft,
     borderWidth: 1,
-    borderColor: C.accentBorder,
+    borderColor: colors.accentBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -210,7 +195,7 @@ const styles = StyleSheet.create({
     flex: 1,
     textAlign: 'center',
     fontSize: 18,
-    color: C.text,
+    color: colors.text,
     fontWeight: '900',
   },
 
@@ -219,7 +204,7 @@ const styles = StyleSheet.create({
   addBtn: {
     height: 56,
     borderRadius: 16,
-    backgroundColor: C.accent,
+    backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
@@ -230,10 +215,10 @@ const styles = StyleSheet.create({
   addText: { color: '#FFFFFF', fontSize: 15, fontWeight: '900' },
 
   card: {
-    backgroundColor: C.surface,
+    backgroundColor: colors.surface,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: C.border,
+    borderColor: colors.border,
     padding: 14,
   },
   cardDisabled: {
@@ -257,16 +242,16 @@ const styles = StyleSheet.create({
   gripIcon: {
     width: 16,
     height: 16,
-    tintColor: C.textMuted,
+    tintColor: colors.textMuted,
   },
 
   modeIconWrap: {
     width: 44,
     height: 44,
     borderRadius: 14,
-    backgroundColor: C.accentSoft,
+    // backgroundColor: colors.accentSoft,
     borderWidth: 1,
-    borderColor: C.accentBorder,
+    borderColor: colors.accentBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -277,11 +262,11 @@ const styles = StyleSheet.create({
   },
 
   info: { flex: 1, minWidth: 0 },
-  label: { color: C.text, fontSize: 15, fontWeight: '900' },
+  label: { color: colors.text, fontSize: 15, fontWeight: '900' },
 
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 },
   dot: { width: 10, height: 10, borderRadius: 999 },
-  metaText: { color: C.textMuted, fontSize: 12, fontWeight: '800' },
+  metaText: { color: colors.textMuted, fontSize: 12, fontWeight: '800' },
 
   actions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
 
@@ -300,25 +285,25 @@ const styles = StyleSheet.create({
     borderColor: '#22C55E59',
   },
   toggleText: { fontSize: 12, fontWeight: '900' },
-  toggleTextDisable: { color: C.textMuted },
+  toggleTextDisable: { color: colors.textMuted },
   toggleTextEnable: { color: '#22C55E' },
 
   iconBtn: {
     width: 40,
     height: 40,
     borderRadius: 12,
-    backgroundColor: C.accentSoft,
+    backgroundColor: colors.accentSoft,
     borderWidth: 1,
-    borderColor: C.accentBorder,
+    borderColor: colors.accentBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
   iconBtnDanger: {
-    backgroundColor: C.dangerSoft,
+    backgroundColor: colors.dangerSoft,
     borderColor: '#FF3B3059',
   },
-  icon: { width: 16, height: 16, tintColor: C.accent },
-  iconDanger: { tintColor: C.danger },
+  icon: { width: 16, height: 16, tintColor: colors.accent },
+  iconDanger: { tintColor: colors.danger },
 
   modalOverlay: {
     flex: 1,
@@ -330,19 +315,19 @@ const styles = StyleSheet.create({
   modal: {
     width: '100%',
     maxWidth: 420,
-    backgroundColor: C.header,
+    backgroundColor: colors.header,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: C.border,
+    borderColor: colors.border,
     padding: 16,
   },
   modalTitle: {
-    color: C.text,
+    color: colors.text,
     fontSize: 18,
     fontWeight: '900',
   },
   modalText: {
-    color: C.textMuted,
+    color: colors.textMuted,
     marginTop: 8,
     fontSize: 13,
     fontWeight: '700',
@@ -357,18 +342,18 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 12,
     borderRadius: 14,
-    backgroundColor: C.surface,
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: '#FFFFFF1F',
     alignItems: 'center',
   },
-  modalCancelText: { color: C.textMuted, fontSize: 14, fontWeight: '900' },
+  modalCancelText: { color: colors.textMuted, fontSize: 14, fontWeight: '900' },
 
   modalDelete: {
     flex: 1,
     paddingVertical: 12,
     borderRadius: 14,
-    backgroundColor: C.danger,
+    backgroundColor: colors.danger,
     alignItems: 'center',
   },
   modalDeleteText: { color: '#FFFFFF', fontSize: 14, fontWeight: '900' },

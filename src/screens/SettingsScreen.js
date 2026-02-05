@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ICONS from '../utils/ICONS';
+import colors from '../utils/colors';
 
 const SettingsScreen = ({ navigation }) => {
   const sections = useMemo(() => ([
@@ -90,28 +91,16 @@ export default SettingsScreen;
 
 /* ================= STYLES ================= */
 
-const C = {
-  bg: '#0A0A0A',
-  surface: '#1E293980',
-  surface2: '#1E293980',
-  border: '#A78BFA59',
-  borderSoft: '#FFFFFF14',
-  text: '#FFFFFF',
-  textMuted: '#FFFFFF8C',
-  accentSoft: '#2B7FFF',
-  accentBorder: '#2B7FFF',
-};
-
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: C.bg,
+    backgroundColor: colors.bg,
   },
 
   header: {
-    backgroundColor: C.surface2,
+    backgroundColor: colors.surface2,
     borderBottomWidth: 1,
-    borderBottomColor: C.borderSoft,
+    borderBottomColor: colors.borderSoft,
     paddingHorizontal: 16,
     paddingVertical: 10,
     flexDirection: 'row',
@@ -121,9 +110,9 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 12,
-    backgroundColor: C.accentSoft,
+    backgroundColor: colors.accentSoft,
     borderWidth: 1,
-    borderColor: C.accentBorder,
+    borderColor: colors.accentBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -136,7 +125,7 @@ const styles = StyleSheet.create({
     flex: 1,
     textAlign: 'center',
     fontSize: 18,
-    color: C.text,
+    color: colors.text,
     fontWeight: '900',
   },
 
@@ -150,17 +139,17 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 13,
-    color: C.textMuted,
+    color: colors.textMuted,
     fontWeight: '800',
     marginBottom: 10,
     paddingHorizontal: 6,
   },
 
   card: {
-    backgroundColor: C.surface,
+    backgroundColor: colors.surface,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: C.border,
+    borderColor: colors.border,
     overflow: 'hidden',
   },
 
@@ -189,16 +178,16 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 12,
-    backgroundColor: C.accentSoft,
+    backgroundColor: colors.accentSoft,
     borderWidth: 1,
-    borderColor: C.accentBorder,
+    borderColor: colors.accentBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
   itemIcon: {
     width: 18,
     height: 18,
-    tintColor: C.text,
+    tintColor: colors.text,
   },
 
   rowTextWrap: {
@@ -206,13 +195,13 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   itemLabel: {
-    color: C.text,
+    color: colors.text,
     fontSize: 15,
     fontWeight: '800',
   },
   itemDesc: {
     marginTop: 4,
-    color: C.textMuted,
+    color: colors.textMuted,
     fontSize: 12,
     fontWeight: '700',
   },
@@ -220,6 +209,6 @@ const styles = StyleSheet.create({
   chevron: {
     width: 18,
     height: 18,
-    tintColor: C.textMuted,
+    tintColor: colors.textMuted,
   },
 });

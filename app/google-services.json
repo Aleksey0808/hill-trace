@@ -1,21 +1,40 @@
 {
   "project_info": {
-    "project_number": "796373639677",
-    "project_id": "hill-tracker",
-    "storage_bucket": "hill-tracker.firebasestorage.app"
+    "project_number": "840086340134",
+    "project_id": "hill-trace",
+    "storage_bucket": "hill-trace.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:796373639677:android:e46234a0f5392e4e50b994",
+        "mobilesdk_app_id": "1:840086340134:android:a3a2d8f1eee246edbd1ce7",
         "android_client_info": {
-          "package_name": "com.hhillttrackerrr"
+          "package_name": "com.hhillttraceee"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDmIRMFPeXxQMPkRsJJH6sXhbcHj3CiZGU"
+          "current_key": "AIzaSyD4Im8CYPTHpUJLLUMyj1wWyhhDpZTaH50"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:840086340134:android:f393e346abc4c7efbd1ce7",
+        "android_client_info": {
+          "package_name": "com.hillttrrrace"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4Im8CYPTHpUJLLUMyj1wWyhhDpZTaH50"
         }
       ],
       "services": {

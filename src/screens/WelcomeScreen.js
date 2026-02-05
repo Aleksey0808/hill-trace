@@ -8,6 +8,7 @@ import {
   Image
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import colors from '../utils/colors';
 
 const { width } = Dimensions.get('window');
 
@@ -114,7 +115,7 @@ export default WelcomeScreen;
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: '#0B0A0B',
+    backgroundColor: colors.bg
   },
   wrap: {
     flex: 1,
@@ -131,14 +132,14 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   title: {
-    color: '#fff',
+    color: colors.text,
     fontSize: 24,
     fontWeight: '800',
     textAlign: 'center',
     marginBottom: 12,
   },
   desc: {
-    color: '#cad5e2',
+    color: colors.text,
     fontSize: 16,
     textAlign: 'center',
     marginBottom: 22,

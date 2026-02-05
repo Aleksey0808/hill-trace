@@ -13,6 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useApp } from '../context/AppContext';
 import ICONS from '../utils/ICONS';
+import colors from '../utils/colors';
 
 const availableIcons = [
   { name: 'Briefcase', src: ICONS.Briefcase },
@@ -142,7 +143,7 @@ const CreateModeScreen = ({ navigation, route }) => {
             value={modeName}
             onChangeText={setModeName}
             placeholder='e.g. Gym'
-            placeholderTextColor={stylesVars.textMuted}
+            placeholderTextColor={colors.textMuted}
             style={styles.input}
             maxLength={20}
           />
@@ -163,7 +164,7 @@ const CreateModeScreen = ({ navigation, route }) => {
                   style={[styles.iconCell, isSelected ? styles.iconCellActive : null]}
                   activeOpacity={0.9}
                 >
-                  <View style={[styles.iconBadge, { borderColor: isSelected ? selectedColor : stylesVars.border }]}>
+                  <View style={[styles.iconBadge, { borderColor: isSelected ? selectedColor : colors.border }]}>
                     <Image source={item.src} style={styles.iconImg} />
                   </View>
                 </TouchableOpacity>
@@ -215,7 +216,7 @@ const CreateModeScreen = ({ navigation, route }) => {
               <View style={styles.previewInner}>
                 <View style={[styles.previewIconWrap, { backgroundColor: `${selectedColor}22`, borderColor: `${selectedColor}88` }]}>
                   {/* <Image source={selectedIcon} style={styles.previewIcon} /> */}
-                  <Image source={existingMode.isDefault ? ICONS[existingMode.iconName] : selectedIcon} />
+                  <Image source={existingMode?.isDefault ? ICONS[existingMode.iconName] : selectedIcon} />
                 </View>
 
                 <Text style={styles.previewTitle}>{modeName.trim() || 'Mode Name'}</Text>
@@ -245,26 +246,16 @@ export default CreateModeScreen;
 
 /* ================= STYLES ================= */
 
-const stylesVars = {
-  bg: '#0A0A0A',
-  surface: '#1E293980',
-  surface2: '#1E293980',
-  border: '#A78BFA59',
-  text: '#FFFFFF',
-  textMuted: '#FFFFFF8C',
-  accent: '#E24AE6',
-};
-
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: stylesVars.bg,
+    backgroundColor: colors.bg,
   },
 
   header: {
-    backgroundColor: stylesVars.surface2,
+    backgroundColor: colors.header,
     borderBottomWidth: 1,
-    borderBottomColor: '#FFFFFF14',
+    borderBottomColor: colors.borderSoft,
     paddingHorizontal: 16,
     paddingVertical: 10,
     flexDirection: 'row',
@@ -273,9 +264,9 @@ const styles = StyleSheet.create({
   headerBtn: {
     padding: 8,
     borderRadius: 12,
-    backgroundColor: '#E24AE614',
+    backgroundColor: colors.accentSoft,
     borderWidth: 1,
-    borderColor: '#E24AE633',
+    borderColor: colors.accentBorder,
   },
   headerBtnDisabled: {
     opacity: 0.45,
@@ -283,13 +274,13 @@ const styles = StyleSheet.create({
   headerIcon: {
     width: 18,
     height: 18,
-    tintColor: '#FFFFFFE6',
+    tintColor: colors.text,
   },
   headerTitle: {
     flex: 1,
     textAlign: 'center',
     fontSize: 18,
-    color: stylesVars.text,
+    color: colors.text,
     fontWeight: '800',
   },
 
@@ -302,21 +293,21 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   label: {
-    color: stylesVars.textMuted,
+    color: colors.textMuted,
     fontSize: 13,
     marginBottom: 10,
     fontWeight: '700',
   },
 
   input: {
-    backgroundColor: stylesVars.surface,
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: stylesVars.border,
+    borderColor: colors.border,
     borderRadius: 14,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 14,
-    color: stylesVars.text,
+    color: colors.text,
     fontWeight: '700',
   },
 
@@ -325,20 +316,20 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: 10,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   iconCell: {
     aspectRatio: 1,
     borderRadius: 14,
-    backgroundColor: stylesVars.surface,
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: stylesVars.border,
+    borderColor: colors.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
   iconCellActive: {
-    borderColor: stylesVars.accent,
-    backgroundColor: '#E24AE61A',
+    borderColor: colors.accent,
+    backgroundColor: colors.accentSoft,
   },
   iconBadge: {
     width: 36,
@@ -347,12 +338,13 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FFFFFF0A',
+    backgroundColor: colors.borderSoft,
+    borderColor: colors.borderSoft,
   },
   iconImg: {
     width: 20,
     height: 20,
-    tintColor: '#FFFFFFE6',
+    tintColor: colors.text,
   },
 
   gridColors: {
@@ -367,35 +359,35 @@ const styles = StyleSheet.create({
     aspectRatio: 1,
     borderRadius: 14,
     borderWidth: 2,
-    borderColor: '#FFFFFF14',
+    borderColor: colors.borderSoft,
     overflow: 'hidden',
   },
   colorCellActive: {
-    borderColor: '#FFFFFFCC',
+    borderColor: colors.text,
   },
   colorCheckWrap: {
     flex: 1,
-    backgroundColor: '#00000033',
+    backgroundColor: colors.borderSoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
   colorCheckIcon: {
     width: 18,
     height: 18,
-    tintColor: '#FFFFFF',
+    tintColor: colors.text,
   },
 
   previewCard: {
-    backgroundColor: stylesVars.surface,
+    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 14,
     borderWidth: 1,
-    borderColor: stylesVars.border,
+    borderColor: colors.border,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   previewHint: {
-    color: stylesVars.textMuted,
+    color: colors.textMuted,
     fontSize: 12,
     textAlign: 'center',
     marginBottom: 12,
@@ -404,16 +396,13 @@ const styles = StyleSheet.create({
   previewModeCard: {
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: '#FFFFFF1A',
-    backgroundColor: '#0A0833',
-    // overflow: 'hidden',
+    borderColor: colors.borderSoft,
+    backgroundColor: colors.bgIcon,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   previewGlow: {
     position: 'absolute',
-    // left: -30,
-    // top: -30,
     width: 180,
     height: 180,
     borderRadius: 999,
@@ -430,19 +419,21 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    borderColor: colors.accentBorder,
+    backgroundColor: colors.accentSoft,
   },
   previewIcon: {
     width: 26,
     height: 26,
-    tintColor: '#FFFFFF',
+    tintColor: colors.text,
   },
   previewTitle: {
-    color: stylesVars.text,
+    color: colors.text,
     fontSize: 16,
     fontWeight: '900',
   },
   previewSub: {
-    color: stylesVars.textMuted,
+    color: colors.textMuted,
     fontSize: 12,
     fontWeight: '700',
   },
@@ -452,13 +443,13 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     paddingVertical: 14,
     alignItems: 'center',
-    backgroundColor: stylesVars.accent,
+    backgroundColor: colors.accent,
   },
   saveBtnDisabled: {
     opacity: 0.55,
   },
   saveText: {
-    color: '#FFFFFF',
+    color: colors.text,
     fontSize: 14,
     fontWeight: '900',
   },

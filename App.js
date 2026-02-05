@@ -16,6 +16,8 @@ import HomeScreen from './src/screens/HomeScreen';
 import CreateModeScreen from './src/screens/CreateModeScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
 import ManageModesScreen from './src/screens/ManageModesScreen';
+// import DaySummaryScreen from './src/screens/DaySummaryScreen';
+// import HistoryScreen from './src/screens/HistoryScreen';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -31,15 +33,15 @@ const settings = require("./assets/tab/settings.png");
 //       screenOptions={({ route }) => ({
 //         tabBarIcon: ({ color, size, focused }) => {
 //           let icon;
-//           let iconColor = focused ? '#9810FA' : '#90A1B9'; 
+//           let iconColor = focused ? '#2B7FFF' : '#99A1AF'; 
 
 //           if (route.name === 'HomeTab') {
 //             icon = home;
-//           } else if (route.name === 'Events') {
+//           } else if (route.name === 'DaySummary') {
 //             icon = summary;
-//           } else if (route.name === 'Gifts') {
+//           } else if (route.name === 'History') {
 //             icon = history;
-//           } else if (route.name === 'Search') {
+//           } else if (route.name === 'Settings') {
 //             icon = settings;
 //           }
 
@@ -56,7 +58,10 @@ const settings = require("./assets/tab/settings.png");
 //         tabBarShowLabel: true,
 //       })}
 //     >
-//       <Tab.Screen name="HomeTab" component={HomeScreen} options={{ headerShown: false, tabBarLabel: 'People', }} />
+//       <Tab.Screen name="HomeTab" component={HomeScreen} options={{ headerShown: false, tabBarLabel: 'Home', }} />
+//       <Tab.Screen name="DaySummary" component={DaySummaryScreen} options={{ headerShown: false, tabBarLabel: 'Summary', }} />
+//       <Tab.Screen name="History" component={HistoryScreen} options={{ headerShown: false, tabBarLabel: 'History', }} />
+//       <Tab.Screen name="Settings" component={SettingsScreen} options={{ headerShown: false, tabBarLabel: 'Settings', }} />
 //     </Tab.Navigator>
 //   );
 // };
@@ -116,7 +121,7 @@ export default function App() {
 
 const styles = StyleSheet.create({
   tabBar: {
-    backgroundColor: "#171342", 
+    backgroundColor: "#101828", 
     position: "absolute",
     height: 90,
   },
@@ -131,7 +136,9 @@ const styles = StyleSheet.create({
   icon: {
     resizeMode: "contain",
     marginBottom: 30,
-    // color: '#7B7B7D'
+    // color: '#7B7B7D',
+    height: 19,
+    width: 19
   },
   tabLabel: {
     fontSize: 12,

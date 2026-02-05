@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import * as Updates from "expo-updates";
 import LoadingDots from "react-native-loading-dots";
+import colors from '../utils/colors';
 
 const PreviewScreen = ({ navigation }) => {
   
@@ -57,7 +58,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#0B0A0B'
+    backgroundColor: colors.bg
   },
   wrapper: {
     alignItems: 'center',

@@ -1,15 +1,15 @@
 {
   "expo": {
-    "name": "Hill Tracker",
-    "slug": "hilltracker",
-    "scheme": "hilltracker",
+    "name": "Hill Trace",
+    "slug": "hilltrace",
+    "scheme": "hilltrace",
     "version": "1.0.0",
     "orientation": "default",
-    "icon": "./assets/logoDouble.png",
+    "icon": "./assets/logoAndroid.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/logoDouble.png",
+      "image": "./assets/logoAndroid.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -31,6 +31,9 @@
         "NSMicrophoneUsageDescription": "This app requires access to the microphone for audio/video usage inside WebView.",
         "SKAdNetworkItems": [
           {
+            "SKAdNetworkIdentifier": "n38lu8286q.skadnetwork"
+          },
+          {
             "SKAdNetworkIdentifier": "cstr6suwn9.skadnetwork"
           },
           {
@@ -38,18 +41,18 @@
           }
         ]
       },
-      "bundleIdentifier": "com.hhillttrackerrr",
+      "bundleIdentifier": "com.hillttrrrace",
       "associatedDomains": [
-        "hilltracker.onelink.me"
+        "hilltrace.onelink.me"
       ]
     },
     "android": {
       "workflow": "managed",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/logoDouble.png",
+        "foregroundImage": "./assets/logoAndroid.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.hhillttrackerrr",
+      "package": "com.hillttrrrace",
       "permissions": [
         "android.permission.POST_NOTIFICATIONS",
         "com.google.android.gms.permission.AD_ID",
@@ -63,7 +66,7 @@
       "googleServicesFile": "./app/google-services.json"
     },
     "web": {
-      "favicon": "./assets/logoDouble.png"
+      "favicon": "./assets/logoAndroid.png"
     },
     "plugins": [
       "@react-native-firebase/app",
@@ -114,17 +117,17 @@
     ],
     "extra": {
       "eas": {
-        "projectId": "644a1a59-ae89-4521-bdbd-7b9090bfae49",
+        "projectId": "21c64f82-930f-4e06-ae94-9f254a02f094",
         "build": {
           "experimental": {
             "ios": {
               "appExtensions": [
                 {
                   "targetName": "OneSignalNotificationServiceExtension",
-                  "bundleIdentifier": "com.hhillttrackerrr.OneSignalNotificationServiceExtension",
+                  "bundleIdentifier": "com.hillttrrrace.OneSignalNotificationServiceExtension",
                   "entitlements": {
                     "com.apple.security.application-groups": [
-                      "group.com.hhillttrackerrr.onesignal"
+                      "group.com.hillttrrrace.onesignal"
                     ]
                   }
                 }
@@ -137,9 +140,9 @@
     "runtimeVersion": "1.0.0",
     "updates": {
       "requestHeaders": {
-        "expo-channel-name": "hilltracker"
+        "expo-channel-name": "hilltrace"
       },
-      "url": "https://u.expo.dev/644a1a59-ae89-4521-bdbd-7b9090bfae49"
+      "url": "https://u.expo.dev/21c64f82-930f-4e06-ae94-9f254a02f094"
     }
   }
 }
