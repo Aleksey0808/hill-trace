@@ -1,15 +1,15 @@
 {
   "expo": {
-    "name": "Hill Trace",
-    "slug": "hilltrace",
-    "scheme": "hilltrace",
+    "name": "Tower Trace",
+    "slug": "towertrace",
+    "scheme": "towertrace",
     "version": "1.0.0",
     "orientation": "default",
-    "icon": "./assets/logoAndroid.png",
+    "icon": "./assets/logoTwoDouble.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/logoAndroid.png",
+      "image": "./assets/logoTwoDouble.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -23,6 +23,8 @@
         "UIBackgroundModes": [
           "remote-notification"
         ],
+        "NSLocationWhenInUseUsageDescription": "We use your location to personalize recommendations and improve your app experience.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "We use your location in the background to provide links and relevant offers.",
         "NSUserTrackingUsageDescription": "This app does not collect or share personal data. Tracking permissions may be requested by third-party libraries such as Firebase and AppsfFyer for attribution or analytics purposes.",
         "NSUserNotificationsUsageDescription": "We'll send you a daily reminder to do a good deed. Enable notifications so you don't miss it ✨",
         "NSPhotoLibraryUsageDescription": "This app requires access to your photo library to upload and display images.",
@@ -31,7 +33,10 @@
         "NSMicrophoneUsageDescription": "This app requires access to the microphone for audio/video usage inside WebView.",
         "SKAdNetworkItems": [
           {
-            "SKAdNetworkIdentifier": "n38lu8286q.skadnetwork"
+            "SKAdNetworkIdentifier": "cstr6suwn9.skadnetwork"
+          },
+          {
+            "SKAdNetworkIdentifier": "eqhxz8m8av.skadnetwork"
           },
           {
             "SKAdNetworkIdentifier": "cstr6suwn9.skadnetwork"
@@ -41,18 +46,18 @@
           }
         ]
       },
-      "bundleIdentifier": "com.hillttrrrace",
+      "bundleIdentifier": "com.tooowerrtracce",
       "associatedDomains": [
-        "hilltrace.onelink.me"
+        "towertrace.onelink.me"
       ]
     },
     "android": {
       "workflow": "managed",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/logoAndroid.png",
+        "foregroundImage": "./assets/logoTwoDouble.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.hillttrrrace",
+      "package": "com.tooowerrtracce",
       "permissions": [
         "android.permission.POST_NOTIFICATIONS",
         "com.google.android.gms.permission.AD_ID",
@@ -66,7 +71,7 @@
       "googleServicesFile": "./app/google-services.json"
     },
     "web": {
-      "favicon": "./assets/logoAndroid.png"
+      "favicon": "./assets/logoTwoDouble.png"
     },
     "plugins": [
       "@react-native-firebase/app",
@@ -117,17 +122,17 @@
     ],
     "extra": {
       "eas": {
-        "projectId": "21c64f82-930f-4e06-ae94-9f254a02f094",
+        "projectId": "e487a5ee-e535-49ec-a685-d41921ca3026",
         "build": {
           "experimental": {
             "ios": {
               "appExtensions": [
                 {
                   "targetName": "OneSignalNotificationServiceExtension",
-                  "bundleIdentifier": "com.hillttrrrace.OneSignalNotificationServiceExtension",
+                  "bundleIdentifier": "com.tooowerrtracce.OneSignalNotificationServiceExtension",
                   "entitlements": {
                     "com.apple.security.application-groups": [
-                      "group.com.hillttrrrace.onesignal"
+                      "group.com.tooowerrtracce.onesignal"
                     ]
                   }
                 }
@@ -140,9 +145,9 @@
     "runtimeVersion": "1.0.0",
     "updates": {
       "requestHeaders": {
-        "expo-channel-name": "hilltrace"
+        "expo-channel-name": "towertrace"
       },
-      "url": "https://u.expo.dev/21c64f82-930f-4e06-ae94-9f254a02f094"
+      "url": "https://u.expo.dev/e487a5ee-e535-49ec-a685-d41921ca3026"
     }
   }
 }

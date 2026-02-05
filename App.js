@@ -16,8 +16,8 @@ import HomeScreen from './src/screens/HomeScreen';
 import CreateModeScreen from './src/screens/CreateModeScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
 import ManageModesScreen from './src/screens/ManageModesScreen';
-// import DaySummaryScreen from './src/screens/DaySummaryScreen';
-// import HistoryScreen from './src/screens/HistoryScreen';
+import DaySummaryScreen from './src/screens/DaySummaryScreen';
+import HistoryScreen from './src/screens/HistoryScreen';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -27,44 +27,44 @@ const summary = require("./assets/tab/summary.png");
 const history = require("./assets/tab/history.png");
 const settings = require("./assets/tab/settings.png");
 
-// const TabNavigator = () => {
-//   return (
-//     <Tab.Navigator
-//       screenOptions={({ route }) => ({
-//         tabBarIcon: ({ color, size, focused }) => {
-//           let icon;
-//           let iconColor = focused ? '#2B7FFF' : '#99A1AF'; 
+const TabNavigator = () => {
+  return (
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
+        tabBarIcon: ({ color, size, focused }) => {
+          let icon;
+          let iconColor = focused ? '#2B7FFF' : '#99A1AF'; 
 
-//           if (route.name === 'HomeTab') {
-//             icon = home;
-//           } else if (route.name === 'DaySummary') {
-//             icon = summary;
-//           } else if (route.name === 'History') {
-//             icon = history;
-//           } else if (route.name === 'Settings') {
-//             icon = settings;
-//           }
+          if (route.name === 'HomeTab') {
+            icon = home;
+          } else if (route.name === 'DaySummary') {
+            icon = summary;
+          } else if (route.name === 'History') {
+            icon = history;
+          } else if (route.name === 'Settings') {
+            icon = settings;
+          }
 
-//           return (
-//             <View style={styles.iconWrapper}>
-//                 <Image source={icon} style={[styles.icon, { tintColor: iconColor }]} />
-//             </View>
-//           ); 
-//         },
-//         tabBarActiveTintColor: '#34C759', 
-//         tabBarInactiveTintColor: 'gray',
-//         tabBarStyle: styles.tabBar,
-//         tabBarLabelStyle: styles.tabLabel,
-//         tabBarShowLabel: true,
-//       })}
-//     >
-//       <Tab.Screen name="HomeTab" component={HomeScreen} options={{ headerShown: false, tabBarLabel: 'Home', }} />
-//       <Tab.Screen name="DaySummary" component={DaySummaryScreen} options={{ headerShown: false, tabBarLabel: 'Summary', }} />
-//       <Tab.Screen name="History" component={HistoryScreen} options={{ headerShown: false, tabBarLabel: 'History', }} />
-//       <Tab.Screen name="Settings" component={SettingsScreen} options={{ headerShown: false, tabBarLabel: 'Settings', }} />
-//     </Tab.Navigator>
-//   );
-// };
+          return (
+            <View style={styles.iconWrapper}>
+                <Image source={icon} style={[styles.icon, { tintColor: iconColor }]} />
+            </View>
+          ); 
+        },
+        tabBarActiveTintColor: '#34C759', 
+        tabBarInactiveTintColor: 'gray',
+        tabBarStyle: styles.tabBar,
+        tabBarLabelStyle: styles.tabLabel,
+        tabBarShowLabel: true,
+      })}
+    >
+      <Tab.Screen name="HomeTab" component={HomeScreen} options={{ headerShown: false, tabBarLabel: 'Home', }} />
+      <Tab.Screen name="DaySummary" component={DaySummaryScreen} options={{ headerShown: false, tabBarLabel: 'Summary', }} />
+      <Tab.Screen name="History" component={HistoryScreen} options={{ headerShown: false, tabBarLabel: 'History', }} />
+      <Tab.Screen name="Settings" component={SettingsScreen} options={{ headerShown: false, tabBarLabel: 'Settings', }} />
+    </Tab.Navigator>
+  );
+};
 
 export default function App() {
 
@@ -109,7 +109,7 @@ export default function App() {
           <Stack.Navigator initialRouteName="Preview">
             <Stack.Screen name="Preview" component={PreviewScreen} options={{ headerShown: false }} />
             <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ headerShown: false }} />
-            <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
+            <Stack.Screen name="Home" component={TabNavigator} options={{ headerShown: false }} />
             <Stack.Screen name="CreateMode" component={CreateModeScreen} options={{ headerShown: false }} />
             <Stack.Screen name="Settings" component={SettingsScreen} options={{ headerShown: false }} />
             <Stack.Screen name="ManageModes" component={ManageModesScreen} options={{ headerShown: false }} />

@@ -5,11 +5,11 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       android_signing:
-        - hilltracker_key
+        - towertrace_key
       groups:
         - google_play
       vars:
-        PACKAGE_NAME: "com.hillttrrrace"
+        PACKAGE_NAME: "com.tooowerrtracce"
     scripts:
       - name: Install npm dependencies
         script: |
